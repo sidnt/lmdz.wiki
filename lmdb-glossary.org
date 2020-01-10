@@ -1,0 +1,22 @@
+lmdb comes with a glossary of its own, which imo, is not adequately orthogonal. terms' meanings bleed into each other at times. let's take another stab at defining a more orthogonal glossary for lmdz. Also refer [[https://github.com/sidnt/jrnl/issues/6][program design glossary]].
+
+
+
+
+
+- **lmdb-software** is the lmdb executable program, derived from **lmdb-sourcecode**([[1] on openldap](http://www.openldap.org/devel/gitweb.cgi?p=openldap.git;a=shortlog;h=refs/heads/mdb.master), [[2] on github](https://github.com/LMDB/lmdb)), that can be run to create an **lmdb-process** running on a host.
+
+- the datastructures necessary to handle a datastore-file are provided by an **lmdb-environment** instance, created by [mdb_env_create](http://www.lmdb.tech/doc/group__mdb.html#gaad6be3d8dcd4ea01f8df436f41d158d4), which allocates memory for an [MDB_env](http://www.lmdb.tech/doc/group__internal.html#structMDB__env) structure, and returns a handle to an **lmdb-environment-handle**
+
+- one lmdb environment can memory map one **datastore-file** to deal its data. (a lock file is also created alongside the main datastore-file, for bookkeeping purposes)
+
+- Various other options (e.g. mdb_env_set_mapsize, mdb_env_set_maxreaders, mdb_env_set_maxdbs) may also need to be set before opening a path along with the handle
+- [mdb_env_open](http://www.lmdb.tech/doc/group__mdb.html#ga32a193c6bf4d7d5c5d579e71f22e9340) is used to open a **datastore-file-path** alongwith an lmdb-environment-handle to be able to actually crud to the datastore-file. this path must already exist and be writable.
+- 
+
+- datastore file
+- lmdb process
+- lmdb environment
+- lmdb environment handle
+- lmdb Dbi
+- lmdb dbi instance
