@@ -1,0 +1,1 @@
+https://mozilla.github.io/firefox-browser-architecture/text/0015-rkv.html
